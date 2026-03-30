@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Social Agent | AI-Powered Publishing</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div class="ambient ambient-a"></div>
+    <div class="ambient ambient-b"></div>
+    <div class="noise"></div>
+
+    <main class="page">
+      <section class="hero card reveal" data-reveal>
+        <span class="chip">AI Social Agent</span>
+        <h1>Create once. <span class="highlight">Publish everywhere.</span></h1>
+        <p class="sub">
+          AI generates platform-optimized posts using your brand profile, refines them for clarity and engagement, then publishes to all channels with one click.
+        </p>
+
+        <div class="hero-stats" id="heroStats">
+          <div class="stat">
+            <span class="stat-value">4</span>
+            <span class="stat-label">Platforms</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat">
+            <span class="stat-value">AI</span>
+            <span class="stat-label">Powered</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat">
+            <span class="stat-value">1</span>
+            <span class="stat-label">Click</span>
+          </div>
+        </div>
+
+        <ol class="stepper">
+          <li id="stepProfile" class="step active">Profile</li>
+          <li id="stepGenerate" class="step">Generate</li>
+          <li id="stepReview" class="step">Review</li>
+          <li id="stepPublish" class="step">Publish</li>
+        </ol>
+      </section>
+
+      <section class="grid">
+        <article class="card panel reveal" data-reveal>
+          <div class="panel-header">
+            <h2>Company Profile</h2>
+            <span class="step-badge" id="profileBadge">Setup</span>
+          </div>
+
+          <form id="profileForm">
+            <label>
+              <span>Company Name</span>
+              <input id="companyName" required placeholder="Acme Inc." />
+            </label>
+
+            <label>
+              <span>Industry</span>
+              <input id="industry" placeholder="SaaS, E-commerce, Healthcare..." />
+            </label>
+
+            <label>
+              <span>Target Audience</span>
+              <input id="targetAudience" placeholder="B2B decision makers, Gen Z consumers..." />
+            </label>
+
+            <label>
+              <span>Brand Tone</span>
+              <select id="brandTone">
+                <option value="Professional and authoritative">Professional & Authoritative</option>
+                <option value="Friendly and conversational">Friendly & Conversational</option>
+                <option value="Bold and innovative">Bold & Innovative</option>
+                <option value="Warm and empathetic">Warm & Empathetic</option>
+                <option value="Playful and witty">Playful & Witty</option>
+                <option value="Trustworthy and educational">Trustworthy & Educational</option>
+              </select>
+            </label>
+
+            <label>
+              <span>Products / Services</span>
+              <input id="productsServices" placeholder="Cloud analytics platform, consulting..." />
+            </label>
+
+            <label>
+              <span>Unique Selling Proposition (USP)</span>
+              <textarea id="usp" rows="2" placeholder="What makes your company different from competitors?"></textarea>
+            </label>
+
+            <div class="actions">
+              <button type="submit" class="btn primary">
+                <span class="btn-icon">SV</span>
+                Save Profile
+              </button>
+              <button id="clearProfile" type="button" class="btn ghost">
+                Clear
+              </button>
+            </div>
+          </form>
+
+          <p id="profileStatus" class="status"></p>
+        </article>
+
+        <article class="card panel reveal" data-reveal>
+          <div class="panel-header">
+            <h2>Generate Post</h2>
+            <span class="step-badge">Create</span>
+          </div>
+
+          <form id="generateForm">
+            <label>
+              <span>Topic / Campaign</span>
+              <input id="topic" required placeholder="Launch our summer skincare bundle" />
+            </label>
+
+            <label>
+              <span>Campaign Details (optional)</span>
+              <textarea id="campaignDetails" rows="2" placeholder="Key points, offers, dates, links to include..."></textarea>
+            </label>
+
+            <div class="two-col">
+              <label>
+                <span>Tone Override</span>
+                <select id="tone">
+                  <option value="">Use brand tone</option>
+                  <option value="Bold and upbeat">Bold & Upbeat</option>
+                  <option value="Professional and clean">Professional & Clean</option>
+                  <option value="Playful and witty">Playful & Witty</option>
+                  <option value="Trustworthy and educational">Trustworthy & Educational</option>
+                  <option value="Urgent and exciting">Urgent & Exciting</option>
+                </select>
+              </label>
+              <label>
+                <span>Goal</span>
+                <select id="goal">
+                  <option value="Drive engagement">Drive engagement</option>
+                  <option value="Get signups">Get signups</option>
+                  <option value="Push product sales">Push product sales</option>
+                  <option value="Increase brand awareness">Increase brand awareness</option>
+                  <option value="Generate leads">Generate leads</option>
+                  <option value="Event promotion">Event promotion</option>
+                </select>
+              </label>
+            </div>
+
+            <label>
+              <span>Max characters (per post)</span>
+              <input id="maxLength" type="number" min="80" max="500" value="280" />
+            </label>
+
+            <button type="submit" class="btn primary" id="generateBtn">
+              <span class="btn-icon">AI</span>
+              Generate with AI
+            </button>
+          </form>
+
+          <p id="generateStatus" class="status"></p>
+          <div id="postOptions" class="post-options"></div>
+
+          <div class="final-post-wrapper">
+            <header>
+              <span>Final post</span>
+              <span id="charCounter" class="char-counter">0 / 280</span>
+            </header>
+            <textarea id="finalPost" rows="4" placeholder="Pick an option above or write your own message..."></textarea>
+            <div class="counter-bar">
+              <div id="counterProgress" class="counter-progress"></div>
+            </div>
+            <div class="editor-actions">
+              <button id="copyPost" type="button" class="btn ghost small">Copy Text</button>
+              <button id="clearPost" type="button" class="btn ghost small">Clear</button>
+              <button id="improvePost" type="button" class="btn ghost small">Improve with AI</button>
+            </div>
+            <div class="image-poster-wrapper">
+              <header>
+                <span>AI Poster Image</span>
+                <span id="imageStatus" class="status"></span>
+              </header>
+              <button id="generateImage" class="btn primary full" type="button" disabled>
+                <span class="btn-icon">IMG</span>
+                Generate Poster Image
+              </button>
+              <div id="imagePreview" class="image-preview"></div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="card panel reveal full-width" data-reveal>
+        <div class="panel-header">
+          <h2>Platform Previews</h2>
+          <span class="step-badge ready">Review</span>
+        </div>
+        <p class="muted">See how your post will look on each platform. AI automatically adapts formatting, length, hashtags, and tone per platform.</p>
+        <div id="platformPreviews" class="platform-previews">
+          <div class="preview-placeholder">Generate a post to see platform-specific previews</div>
+        </div>
+      </section>
+
+      <section class="grid">
+        <article class="card panel reveal full-width" data-reveal>
+          <div class="panel-header">
+            <h2>Connect & Publish</h2>
+            <span class="step-badge ready">Ready</span>
+          </div>
+
+          <p class="muted">
+            Select channels, add credentials once, and publish from this dashboard. Credentials are stored only in your browser.
+          </p>
+
+          <div class="platforms">
+            <label class="platform-row">
+              <input type="checkbox" id="platformX" value="x" />
+              <span class="platform-icon x">X</span>
+              <span>X / Twitter</span>
+            </label>
+            <label class="platform-row">
+              <input type="checkbox" id="platformLinkedIn" value="linkedin" />
+              <span class="platform-icon linkedin">in</span>
+              <span>LinkedIn</span>
+            </label>
+            <label class="platform-row">
+              <input type="checkbox" id="platformFacebook" value="facebook" />
+              <span class="platform-icon facebook">f</span>
+              <span>Facebook Page</span>
+            </label>
+            <label class="platform-row">
+              <input type="checkbox" id="platformThreads" value="threads" />
+              <span class="platform-icon threads">@</span>
+              <span>Threads</span>
+            </label>
+          </div>
+
+          <button class="collapsible" id="credentialsToggle" type="button">
+            <span class="credentials-title">API Credentials (Advanced)</span>
+            <span class="chevron">v</span>
+          </button>
+
+          <div class="collapsible-content" id="credentialsContent">
+            <label>
+              <span>OpenAI API Key <span style="color: var(--accent);">Required for AI</span></span>
+              <input id="openaiKey" placeholder="sk-..." type="password" />
+            </label>
+            <label>
+              <span>X Bearer Token</span>
+              <input id="xBearerToken" placeholder="x_app_or_user_bearer_token" type="password" />
+            </label>
+
+            <label>
+              <span>LinkedIn Access Token</span>
+              <input id="linkedinAccessToken" placeholder="linkedin_access_token" type="password" />
+            </label>
+            <label>
+              <span>LinkedIn Author URN</span>
+              <input id="linkedinAuthorUrn" placeholder="urn:li:person:xxxxxxxx" />
+            </label>
+
+            <label>
+              <span>Facebook Page Access Token</span>
+              <input id="facebookPageAccessToken" placeholder="facebook_page_access_token" type="password" />
+            </label>
+            <label>
+              <span>Facebook Page ID</span>
+              <input id="facebookPageId" placeholder="1234567890" />
+            </label>
+
+            <label>
+              <span>Threads Access Token</span>
+              <input id="threadsAccessToken" placeholder="threads_user_access_token" type="password" />
+            </label>
+            <label>
+              <span>Threads User ID</span>
+              <input id="threadsUserId" placeholder="threads_user_id" />
+            </label>
+          </div>
+
+          <div class="actions">
+            <button id="saveCredentials" class="btn ghost" type="button">
+              <span class="btn-icon">SV</span>
+              Save Credentials
+            </button>
+            <button id="publishAll" class="btn primary" type="button">
+              <span class="btn-icon">GO</span>
+              Publish All
+            </button>
+          </div>
+
+          <p id="publishStatus" class="status"></p>
+          <div id="publishResults" class="results"></div>
+        </article>
+      </section>
+
+      <footer class="page-footer reveal" data-reveal>
+        <p>Built with AI | Data stays local</p>
+      </footer>
+    </main>
+
+    <div id="toast" class="toast" aria-live="polite"></div>
+    <script src="/app.js"></script>
+  </body>
+</html>
